@@ -18,11 +18,29 @@ table{width:100%;border-collapse:collapse;margin-top:10px}
 th,td{border:1px solid #ddd;padding:8px;text-align:left}
 th{background:#1a5cff;color:white}
 footer{text-align:center;padding:20px;color:#888}
+.login-box{max-width:350px;margin:60px auto;background:white;padding:30px;border-radius:12px;box-shadow:0 2px 10px #ccc;text-align:center}
+.login-box input{width:90%;padding:10px;margin:8px 0;border:1px solid #ccc;border-radius:8px}
+.login-box button{background:#1a5cff;color:white;border:none;padding:12px 20px;border-radius:8px;width:95%;font-weight:bold;cursor:pointer}
 </style>
 </head>
 <body>
+
+<div id="loginPage">
+<div class="login-box">
+<h1>📚 Perpustakaan Digital</h1>
+<p>Oleh: Milikkasi Laia</p>
+<p>Silahkan Login</p>
+<input type="text" id="user" placeholder="Username"><br>
+<input type="password" id="pass" placeholder="Password"><br>
+<button onclick="login()">MASUK</button>
+<p id="pesan" style="color:red"></p>
+<p style="font-size:12px;color:#888">Username: milikkasi<br>Password: 12345</p>
+</div>
+</div>
+
+<div id="mainPage" style="display:none">
 <header><h1>📚 Perpustakaan Digital</h1><p>Milikkasi Laia - Basis Data (UAS)</p></header>
-<nav><a href="#">Dashboard</a><a href="#buku">Data Buku</a><a href="#anggota">Data Anggota</a></nav>
+<nav><a href="#">Dashboard</a><a href="#buku">Data Buku</a><a href="#anggota">Data Anggota</a><a href="#" onclick="logout()">Logout</a></nav>
 <div class="container">
 <div class="cards">
 <div class="card"><h2>10</h2><p>Jumlah Buku</p></div>
@@ -62,5 +80,23 @@ footer{text-align:center;padding:20px;color:#888}
 </table></div>
 </div>
 <footer>© 2026 Perpustakaan Digital - Milikkasi Laia</footer>
+</div>
+
+<script>
+function login(){
+  var u=document.getElementById('user').value;
+  var p=document.getElementById('pass').value;
+  if(u=='milikkasi' && p=='12345'){
+    document.getElementById('loginPage').style.display='none';
+    document.getElementById('mainPage').style.display='block';
+  } else {
+    document.getElementById('pesan').innerText='Username / Password salah!';
+  }
+}
+function logout(){
+  document.getElementById('mainPage').style.display='none';
+  document.getElementById('loginPage').style.display='block';
+}
+</script>
 </body>
 </html>
