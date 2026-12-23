@@ -1,10 +1,6 @@
--- Basis Data Perpustakaan Digital
--- Milikkasi Laia - Basis Data (UAS)
-
 CREATE DATABASE IF NOT EXISTS perpustakaan;
 USE perpustakaan;
 
--- Tabel users (untuk login)
 CREATE TABLE users (
   id INT PRIMARY KEY AUTO_INCREMENT,
   username VARCHAR(50),
@@ -12,7 +8,6 @@ CREATE TABLE users (
   role VARCHAR(20)
 );
 
--- Tabel buku
 CREATE TABLE buku (
   id_buku INT PRIMARY KEY AUTO_INCREMENT,
   judul VARCHAR(100),
@@ -21,7 +16,6 @@ CREATE TABLE buku (
   stok INT
 );
 
--- Tabel anggota
 CREATE TABLE anggota (
   id INT PRIMARY KEY AUTO_INCREMENT,
   nama VARCHAR(100),
@@ -29,7 +23,6 @@ CREATE TABLE anggota (
   kelas VARCHAR(50)
 );
 
--- Tabel peminjaman
 CREATE TABLE peminjaman (
   id_pinjam INT PRIMARY KEY AUTO_INCREMENT,
   id_anggota INT,
@@ -40,12 +33,10 @@ CREATE TABLE peminjaman (
   FOREIGN KEY (id_buku) REFERENCES buku(id_buku)
 );
 
--- Data Users (untuk login)
 INSERT INTO users (username, password, role) VALUES
 ('milikkasi', '12345', 'admin'),
 ('putri', '12345', 'anggota');
 
--- Data Buku (10)
 INSERT INTO buku (judul, pengarang, tahun, stok) VALUES
 ('Data Dasar', 'Fathansyah', 2020, 10),
 ('Pemrograman Web', 'Bunafit', 2021, 10),
@@ -58,7 +49,6 @@ INSERT INTO buku (judul, pengarang, tahun, stok) VALUES
 ('Statistika', 'Sudjana', 2018, 10),
 ('Bahasa Inggris', 'Betty Azar', 2020, 12);
 
--- Data Anggota (5)
 INSERT INTO anggota (nama, nim, kelas) VALUES
 ('Putri Susanti', '001', 'TI - Semester 3'),
 ('Raden', '002', 'TI - Semester 3'),
@@ -66,7 +56,6 @@ INSERT INTO anggota (nama, nim, kelas) VALUES
 ('Milik Kasi Laia', '004', 'TI - Semester 3'),
 ('Sari Dewi', '005', 'TI - Semester 3');
 
--- Data Peminjaman (4)
 INSERT INTO peminjaman (id_anggota, id_buku, tanggal_pinjam, status) VALUES
 (1, 1, '2026-12-20', 'Dipinjam'),
 (2, 2, '2026-12-21', 'Dipinjam'),
