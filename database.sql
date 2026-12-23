@@ -1,65 +1,58 @@
--- =================================================
--- PERPUSTAKAAN DIGITAL - MILIKKASI LAIA
--- Mata Kuliah : Basis Data (UAS)
--- Database : perpustakaan_digital
--- =================================================
+-- Database Perpustakaan Digital
+-- Milikkasi Laia - Basis Data (UAS)
 
-CREATE DATABASE IF NOT EXISTS perpustakaan_digital;
-USE perpustakaan_digital;
+CREATE DATABASE IF NOT EXISTS perpustakaan;
+USE perpustakaan;
 
--- TABEL ADMIN (LOGIN)
-CREATE TABLE admin (
-  id_admin INT AUTO_INCREMENT PRIMARY KEY,
-  username VARCHAR(50) NOT NULL UNIQUE,
-  password VARCHAR(100) NOT NULL,
-  nama_lengkap VARCHAR(100)
-);
-
-INSERT INTO admin (username, password, nama_lengkap) VALUES
-('milikkasi', 'milikkasi123', 'Milikkasi Laia');
-
--- TABEL BUKU
 CREATE TABLE buku (
-  id_buku INT AUTO_INCREMENT PRIMARY KEY,
-  judul VARCHAR(150) NOT NULL,
+  id_buku INT PRIMARY KEY AUTO_INCREMENT,
+  judul VARCHAR(100),
   pengarang VARCHAR(100),
-  tahun_terbit INT,
-  stok INT DEFAULT 0
+  tahun INT,
+  stok INT
 );
 
-INSERT INTO buku (judul, pengarang, tahun_terbit, stok) VALUES
-('Basis Data', 'Fathansyah', 2020, 10),
-('Pemrograman Web', 'Bunafit', 2021, 8),
-('Sistem Informasi Manajemen', 'Jogiyanto', 2019, 5);
-
--- TABEL ANGGOTA
 CREATE TABLE anggota (
-  id_anggota INT AUTO_INCREMENT PRIMARY KEY,
-  nama VARCHAR(100) NOT NULL,
-  nim VARCHAR(20) UNIQUE,
+  id_anggota INT PRIMARY KEY AUTO_INCREMENT,
+  nama VARCHAR(100),
+  nim VARCHAR(20),
   kelas VARCHAR(50)
 );
 
+CREATE TABLE peminjaman (
+  id_pinjam INT PRIMARY KEY AUTO_INCREMENT,
+  id_anggota INT,
+  id_buku INT,
+  tanggal_pinjam DATE,
+  status VARCHAR(20),
+  FOREIGN KEY (id_anggota) REFERENCES anggota(id_anggota),
+  FOREIGN KEY (id_buku) REFERENCES buku(id_buku)
+);
+
+-- Data Buku (10)
+INSERT INTO buku (judul, pengarang, tahun, stok) VALUES
+('Basis Data', 'Fathansyah', 2020, 10),
+('Pemrograman Web', 'Bunafit', 2021, 8),
+('Sistem Informasi Manajemen', 'Jogiyanto', 2019, 5),
+('Algoritma dan Pemrograman', 'Rinaldi Munir', 2022, 7),
+('Jaringan Komputer', 'Andrew Tanenbaum', 2021, 6),
+('Struktur Data', 'Abdul Kadir', 2020, 9),
+('Rekayasa Perangkat Lunak', 'Pressman', 2019, 4),
+('Kecerdasan Buatan', 'Stuart Russell', 2022, 5),
+('Statistika', 'Sudjana', 2018, 10),
+('Bahasa Inggris', 'Betty Azar', 2020, 12);
+
+-- Data Anggota (5)
 INSERT INTO anggota (nama, nim, kelas) VALUES
 ('Putri Susanti', '001', 'TI - Semester 3'),
 ('Raden', '002', 'TI - Semester 3'),
-('Jono', '003', 'TI - Semester 3');
+('Jono', '003', 'TI - Semester 3'),
+('Milikkasi Laia', '004', 'TI - Semester 3'),
+('Sari Dewi', '005', 'TI - Semester 3');
 
--- TABEL PEMINJAMAN
-CREATE TABLE peminjaman (
-  id_pinjam INT AUTO_INCREMENT PRIMARY KEY,
-  id_buku INT,
-  id_anggota INT,
-  tanggal_pinjam DATE,
-  status VARCHAR(20) DEFAULT 'Dipinjam',
-  FOREIGN KEY (id_buku) REFERENCES buku(id_buku),
-  FOREIGN KEY (id_anggota) REFERENCES anggota(id_anggota)
-);
-
--- CONTOH QUERY LAPORAN
--- SELECT * FROM buku;
--- SELECT * FROM anggota;
--- SELECT peminjaman.id_pinjam, buku.judul, anggota.nama, peminjaman.tanggal_pinjam
--- FROM peminjaman
--- JOIN buku ON peminjaman.id_buku = buku.id_buku
--- JOIN anggota ON peminjaman.id_anggota = anggota.id_anggota;
+-- Data Peminjaman (4)
+INSERT INTO peminjaman (id_anggota, id_buku, tanggal_pinjam, status) VALUES
+(1, 1, '2026-12-20', 'Dipinjam'),
+(2, 2, '2026-12-21', 'Dipinjam'),
+(3, 5, '2026-12-22', 'Dipinjam'),
+(4, 4, '2026-12-23', 'Dikembalikan');
