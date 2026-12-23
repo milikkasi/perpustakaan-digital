@@ -24,7 +24,6 @@ footer{text-align:center;padding:20px;color:#888}
 </style>
 </head>
 <body>
-
 <div id="loginPage">
 <div class="login-box">
 <h1>📚 Perpustakaan Digital</h1>
@@ -37,7 +36,6 @@ footer{text-align:center;padding:20px;color:#888}
 <p style="font-size:12px;color:#888">Username: milikkasi<br>Password: 12345</p>
 </div>
 </div>
-
 <div id="mainPage" style="display:none">
 <header><h1>📚 Perpustakaan Digital</h1><p>Milikkasi Laia - Basis Data (UAS)</p></header>
 <nav><a href="#">Dashboard</a><a href="#buku">Data Buku</a><a href="#anggota">Data Anggota</a><a href="#" onclick="logout()">Logout</a></nav>
@@ -81,21 +79,20 @@ footer{text-align:center;padding:20px;color:#888}
 </div>
 <footer>© 2026 Perpustakaan Digital - Milikkasi Laia</footer>
 </div>
-
 <script>
 function login(){
-  var u=document.getElementById('user').value;
-  var p=document.getElementById('pass').value;
-  if(u=='milikkasi' && p=='12345'){
-    document.getElementById('loginPage').style.display='none';
-    document.getElementById('mainPage').style.display='block';
-  } else {
-    document.getElementById('pesan').innerText='Username / Password salah!';
-  }
+var u=document.getElementById('user').value;
+var p=document.getElementById('pass').value;
+if(u=='milikkasi' && p=='12345'){
+document.getElementById('loginPage').style.display='none';
+document.getElementById('mainPage').style.display='block';
+} else {
+document.getElementById('pesan').innerText='Username / Password salah!';
+}
 }
 function logout(){
-  document.getElementById('mainPage').style.display='none';
-  document.getElementById('loginPage').style.display='block';
+document.getElementById('mainPage').style.display='none';
+document.getElementById('loginPage').style.display='block';
 }
 </script>
 </body>
