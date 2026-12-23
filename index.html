@@ -3,110 +3,64 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Perpustakaan Digital Milikkasi Laia</title>
+<title>Perpustakaan Digital - Milikkasi Laia</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#f0f2f5}
-header{background:#1a365d;color:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center}
-header h1{font-size:18px;margin:0}
-.card{background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.1);max-width:1000px;margin:20px auto}
-input,select{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-radius:6px}
-button{background:#1a365d;color:#fff;border:0;padding:10px 16px;border-radius:6px;cursor:pointer;margin:4px 2px}
-button.green{background:#2f855a} button.red{background:#c53030}
-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+body{font-family:Arial,sans-serif;margin:0;background:#f4f6f9}
+header{background:#1a5cff;color:white;padding:20px;text-align:center}
+nav{background:white;padding:12px;text-align:center;box-shadow:0 2px 5px #ddd}
+nav a{margin:0 15px;color:#1a5cff;text-decoration:none;font-weight:bold}
+.container{padding:20px;max-width:900px;margin:auto}
+.cards{display:flex;gap:15px;flex-wrap:wrap}
+.card{background:white;padding:20px;border-radius:10px;flex:1;min-width:200px;box-shadow:0 2px 5px #ddd;text-align:center}
+.card h2{font-size:36px;margin:0;color:#1a5cff}
+.box{background:white;padding:20px;border-radius:10px;margin-top:20px;box-shadow:0 2px 5px #ddd}
+table{width:100%;border-collapse:collapse;margin-top:10px}
 th,td{border:1px solid #ddd;padding:8px;text-align:left}
-th{background:#1a365d;color:#fff}
-.menu{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
-.stat{display:flex;gap:10px;flex-wrap:wrap}
-.box{flex:1;min-width:140px;background:#ebf8ff;padding:15px;border-radius:8px;text-align:center}
-.box b{font-size:24px;display:block}
-.hidden{display:none}
-.login{max-width:400px;margin:60px auto;text-align:center}
+th{background:#1a5cff;color:white}
+footer{text-align:center;padding:20px;color:#888}
 </style>
 </head>
 <body>
-<div id="loginPage" class="card login">
-<h2>📚 Perpustakaan Digital<br>Milikkasi Laia</h2>
-<p>Sistem Informasi Perpustakaan - UAS Basis Data</p>
-<input id="u" placeholder="Username">
-<input id="p" type="password" placeholder="Password">
-<button onclick="login()" style="width:100%">Masuk</button>
-<p id="msg" style="color:red"></p>
-<p style="font-size:12px;color:#666">Username: <b>milikkasi</b><br>Password: <b>milikkasi123</b></p>
+<header><h1>📚 Perpustakaan Digital</h1><p>Milikkasi Laia - Basis Data (UAS)</p></header>
+<nav><a href="#">Dashboard</a><a href="#buku">Data Buku</a><a href="#anggota">Data Anggota</a></nav>
+<div class="container">
+<div class="cards">
+<div class="card"><h2>10</h2><p>Jumlah Buku</p></div>
+<div class="card"><h2>5</h2><p>Jumlah Anggota</p></div>
+<div class="card"><h2>4</h2><p>Total Peminjaman</p></div>
 </div>
-<div id="app" class="hidden">
-<header><h1>📚 Perpustakaan Digital Milikkasi Laia</h1><button class="red" onclick="logout()">Keluar</button></header>
-<div class="card">
-<div class="menu">
-<button onclick="show('dash')">Dashboard</button>
-<button onclick="show('buku')">Data Buku</button>
-<button onclick="show('anggota')">Data Anggota</button>
-<button onclick="show('pinjam')">Peminjaman</button>
-<button onclick="show('laporan')">Laporan</button>
+<div class="box" id="buku"><h3>📖 Data Buku</h3>
+<table>
+<tr><th>No</th><th>Judul</th><th>Pengarang</th><th>Tahun</th><th>Stok</th></tr>
+<tr><td>1</td><td>Basis Data</td><td>Fathansyah</td><td>2020</td><td>10</td></tr>
+<tr><td>2</td><td>Pemrograman Web</td><td>Bunafit</td><td>2021</td><td>8</td></tr>
+<tr><td>3</td><td>Sistem Informasi Manajemen</td><td>Jogiyanto</td><td>2019</td><td>5</td></tr>
+<tr><td>4</td><td>Algoritma dan Pemrograman</td><td>Rinaldi Munir</td><td>2022</td><td>7</td></tr>
+<tr><td>5</td><td>Jaringan Komputer</td><td>Andrew Tanenbaum</td><td>2021</td><td>6</td></tr>
+<tr><td>6</td><td>Struktur Data</td><td>Abdul Kadir</td><td>2020</td><td>9</td></tr>
+<tr><td>7</td><td>Rekayasa Perangkat Lunak</td><td>Pressman</td><td>2019</td><td>4</td></tr>
+<tr><td>8</td><td>Kecerdasan Buatan</td><td>Stuart Russell</td><td>2022</td><td>5</td></tr>
+<tr><td>9</td><td>Statistika</td><td>Sudjana</td><td>2018</td><td>10</td></tr>
+<tr><td>10</td><td>Bahasa Inggris</td><td>Betty Azar</td><td>2020</td><td>12</td></tr>
+</table></div>
+<div class="box" id="anggota"><h3>👥 Data Anggota</h3>
+<table>
+<tr><th>No</th><th>Nama</th><th>NIM</th><th>Kelas</th></tr>
+<tr><td>1</td><td>Putri Susanti</td><td>001</td><td>TI - Semester 3</td></tr>
+<tr><td>2</td><td>Raden</td><td>002</td><td>TI - Semester 3</td></tr>
+<tr><td>3</td><td>Jono</td><td>003</td><td>TI - Semester 3</td></tr>
+<tr><td>4</td><td>Milikkasi Laia</td><td>004</td><td>TI - Semester 3</td></tr>
+<tr><td>5</td><td>Sari Dewi</td><td>005</td><td>TI - Semester 3</td></tr>
+</table></div>
+<div class="box"><h3>📋 Data Peminjaman</h3>
+<table>
+<tr><th>No</th><th>Nama Anggota</th><th>Judul Buku</th><th>Tanggal Pinjam</th><th>Status</th></tr>
+<tr><td>1</td><td>Putri Susanti</td><td>Basis Data</td><td>2026-12-20</td><td>Dipinjam</td></tr>
+<tr><td>2</td><td>Raden</td><td>Pemrograman Web</td><td>2026-12-21</td><td>Dipinjam</td></tr>
+<tr><td>3</td><td>Jono</td><td>Jaringan Komputer</td><td>2026-12-22</td><td>Dipinjam</td></tr>
+<tr><td>4</td><td>Milikkasi Laia</td><td>Algoritma dan Pemrograman</td><td>2026-12-23</td><td>Dikembalikan</td></tr>
+</table></div>
 </div>
-<div id="dash">
-<h2>Dashboard</h2>
-<div class="stat">
-<div class="box"><b id="jBuku">0</b>Jumlah Buku</div>
-<div class="box"><b id="jAnggota">0</b>Jumlah Anggota</div>
-<div class="box"><b id="jPinjam">0</b>Total Peminjaman</div>
-</div>
-<p>Selamat datang, <b>Milikkasi Laia</b> - Admin Perpustakaan.</p>
-</div>
-<div id="buku" class="hidden">
-<h2>Data Buku</h2>
-<input id="judul" placeholder="Judul Buku">
-<input id="pengarang" placeholder="Pengarang">
-<input id="tahun" placeholder="Tahun Terbit">
-<input id="stok" type="number" placeholder="Stok">
-<button class="green" onclick="tambahBuku()">+ Tambah Buku</button>
-<table><thead><tr><th>ID</th><th>Judul</th><th>Pengarang</th><th>Tahun</th><th>Stok</th><th>Aksi</th></tr></thead><tbody id="tbBuku"></tbody></table>
-</div>
-<div id="anggota" class="hidden">
-<h2>Data Anggota</h2>
-<input id="namaA" placeholder="Nama Anggota">
-<input id="nim" placeholder="NIM / NIS">
-<input id="kelas" placeholder="Kelas / Prodi">
-<button class="green" onclick="tambahAnggota()">+ Tambah Anggota</button>
-<table><thead><tr><th>ID</th><th>Nama</th><th>NIM</th><th>Kelas</th><th>Aksi</th></tr></thead><tbody id="tbAnggota"></tbody></table>
-</div>
-<div id="pinjam" class="hidden">
-<h2>Peminjaman Buku</h2>
-<select id="pilihBuku"></select>
-<select id="pilihAnggota"></select>
-<input id="tglPinjam" type="date">
-<button class="green" onclick="tambahPinjam()">+ Simpan Peminjaman</button>
-<table><thead><tr><th>ID</th><th>Buku</th><th>Anggota</th><th>Tanggal</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="tbPinjam"></tbody></table>
-</div>
-<div id="laporan" class="hidden">
-<h2>Laporan Basis Data</h2>
-<button onclick="window.print()">🖨️ Cetak / Simpan PDF Laporan</button>
-<div id="isiLaporan"></div>
-</div>
-</div>
-</div>
-<script>
-let buku=JSON.parse(localStorage.getItem('buku')||'[{"id":1,"judul":"Basis Data","pengarang":"Fathansyah","tahun":"2020","stok":10},{"id":2,"judul":"Pemrograman Web","pengarang":"Bunafit","tahun":"2021","stok":8}]');
-let anggota=JSON.parse(localStorage.getItem('anggota')||'[{"id":1,"nama":"Milikkasi Laia","nim":"123456","kelas":"TI - Semester 3"}]');
-let pinjam=JSON.parse(localStorage.getItem('pinjam')||'[]');
-function save(){localStorage.setItem('buku',JSON.stringify(buku));localStorage.setItem('anggota',JSON.stringify(anggota));localStorage.setItem('pinjam',JSON.stringify(pinjam));render();}
-function login(){if(u.value=='milikkasi'&&p.value=='milikkasi123'){loginPage.classList.add('hidden');app.classList.remove('hidden');render();}else{msg.innerText='Username / Password salah!';}}
-function logout(){location.reload();}
-function show(id){['dash','buku','anggota','pinjam','laporan'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');if(id=='laporan')buatLaporan();}
-function tambahBuku(){if(!judul.value)return alert('Isi judul');buku.push({id:Date.now(),judul:judul.value,pengarang:pengarang.value,tahun:tahun.value,stok:stok.value});judul.value='';pengarang.value='';tahun.value='';stok.value='';save();}
-function tambahAnggota(){if(!namaA.value)return alert('Isi nama');anggota.push({id:Date.now(),nama:namaA.value,nim:nim.value,kelas:kelas.value});namaA.value='';nim.value='';kelas.value='';save();}
-function tambahPinjam(){if(!pilihBuku.value||!pilihAnggota.value)return alert('Pilih buku & anggota');let b=buku.find(x=>x.id==pilihBuku.value);let a=anggota.find(x=>x.id==pilihAnggota.value);pinjam.push({id:Date.now(),buku:b.judul,anggota:a.nama,tgl:tglPinjam.value||new Date().toLocaleDateString('id-ID'),status:'Dipinjam'});save();}
-function hapus(arr,id){if(confirm('Hapus?')){if(arr=='buku')buku=buku.filter(x=>x.id!=id);if(arr=='anggota')anggota=anggota.filter(x=>x.id!=id);if(arr=='pinjam')pinjam=pinjam.filter(x=>x.id!=id);save();}}
-function kembalikan(id){let p=pinjam.find(x=>x.id==id);p.status='Dikembalikan';save();}
-function buatLaporan(){isiLaporan.innerHTML='<h3>Total Buku: '+buku.length+' | Total Anggota: '+anggota.length+' | Total Peminjaman: '+pinjam.length+'</h3>'+buku.map(b=>b.judul+' - Stok '+b.stok).join('<br>')+'<br><br>'+pinjam.map(p=>p.tgl+' - '+p.anggota+' pinjam '+p.buku+' ('+p.status+')').join('<br>');}
-function render(){
-jBuku.innerText=buku.length;jAnggota.innerText=anggota.length;jPinjam.innerText=pinjam.length;
-tbBuku.innerHTML=buku.map(b=>'<tr><td>'+b.id+'</td><td>'+b.judul+'</td><td>'+b.pengarang+'</td><td>'+b.tahun+'</td><td>'+b.stok+'</td><td><button class=red onclick="hapus(\'buku\','+b.id+')">Hapus</button></td></tr>').join('');
-tbAnggota.innerHTML=anggota.map(a=>'<tr><td>'+a.id+'</td><td>'+a.nama+'</td><td>'+a.nim+'</td><td>'+a.kelas+'</td><td><button class=red onclick="hapus(\'anggota\','+a.id+')">Hapus</button></td></tr>').join('');
-tbPinjam.innerHTML=pinjam.map(p=>'<tr><td>'+p.id+'</td><td>'+p.buku+'</td><td>'+p.anggota+'</td><td>'+p.tgl+'</td><td>'+p.status+'</td><td><button onclick="kembalikan('+p.id+')">Kembalikan</button> <button class=red onclick="hapus(\'pinjam\','+p.id+')">Hapus</button></td></tr>').join('');
-pilihBuku.innerHTML=buku.map(b=>'<option value="'+b.id+'">'+b.judul+'</option>').join('');
-pilihAnggota.innerHTML=anggota.map(a=>'<option value="'+a.id+'">'+a.nama+'</option>').join('');
-}
-</script>
+<footer>© 2026 Perpustakaan Digital - Milikkasi Laia</footer>
 </body>
 </html>
